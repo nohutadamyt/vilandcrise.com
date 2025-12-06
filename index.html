@@ -1,0 +1,187 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <title>VilandCrise | Minecraft Sunucusu</title>
+    <style>
+        /* Genel Ayarlar */
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body { font-family: 'Arial', sans-serif; background: #fffaf0; color: #333; }
+
+        /* Header ve Menü */
+        header {
+            background: linear-gradient(90deg, #ff7f50, #ffd700);
+            padding: 20px 50px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.1);
+        }
+        header h1 { font-size: 28px; font-weight: bold; color: #fff; }
+        nav a {
+            color: #fff;
+            text-decoration: none;
+            margin-left: 25px;
+            font-weight: bold;
+            transition: 0.3s;
+        }
+        nav a:hover { color: #ffe680; }
+
+        /* Slider */
+        .slider {
+            position: relative;
+            width: 100%;
+            height: 350px;
+            overflow: hidden;
+            border-bottom: 5px solid #ff7f50;
+        }
+        .slides {
+            display: flex;
+            width: 300%;
+            animation: slide 12s infinite;
+        }
+        .slides img {
+            width: 100%;
+            height: 350px;
+            object-fit: cover;
+        }
+        @keyframes slide {
+            0% { transform: translateX(0%); }
+            33% { transform: translateX(-100%); }
+            66% { transform: translateX(-200%); }
+            100% { transform: translateX(0%); }
+        }
+
+        /* İçerik Kartları */
+        section { padding: 50px 20px; text-align: center; }
+        .card {
+            background: #fff;
+            padding: 30px;
+            margin: 25px auto;
+            width: 80%;
+            border-radius: 15px;
+            box-shadow: 0 0 20px rgba(255, 127, 80, 0.3);
+            transition: 0.3s;
+        }
+        .card:hover { box-shadow: 0 0 25px rgba(255, 215, 0, 0.5); }
+
+        /* Buton */
+        .copy-btn {
+            background: #ff7f50;
+            border: none;
+            padding: 10px 20px;
+            margin-left: 10px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: 0.3s;
+            color: white;
+        }
+        .copy-btn:hover { background: #ffd700; color: #333; }
+
+        /* Footer */
+        footer {
+            background: #fffaf0;
+            text-align: center;
+            padding: 20px;
+            border-top: 2px solid #ff7f50;
+            font-weight: bold;
+        }
+
+        /* Responsive */
+        @media screen and (max-width: 768px) {
+            header { flex-direction: column; text-align: center; }
+            nav a { display: block; margin: 10px 0; }
+            .card { width: 95%; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Header ve Menü -->
+<header>
+    <h1>VilandCrise</h1>
+    <nav>
+        <a href="#slider">Anasayfa</a>
+        <a href="#status">Aktiflik</a>
+        <a href="#players">Oyuncu Sayacı</a>
+        <a href="#duyuru">Duyurular</a>
+        <a href="#discord">Discord</a>
+    </nav>
+</header>
+
+<!-- Slider -->
+<div class="slider" id="slider">
+    <div class="slides">
+        <img src="https://i.imgur.com/ptWw0gA.jpg" alt="Slide 1">
+        <img src="https://i.imgur.com/6Iej2cH.jpg" alt="Slide 2">
+        <img src="https://i.imgur.com/3vM7tVQ.jpg" alt="Slide 3">
+    </div>
+</div>
+
+<!-- Sunucu Durumu -->
+<section id="status" class="card">
+    <h2>🌐 Sunucu Durumu</h2>
+    <p id="server-status">Kontrol ediliyor...</p>
+</section>
+
+<!-- Oyuncu Sayacı -->
+<section id="players" class="card">
+    <h2>👥 Oyuncu Sayacı</h2>
+    <p id="player-count">...</p>
+</section>
+
+<!-- Duyurular -->
+<section id="duyuru" class="card">
+    <h2>📢 Duyurular</h2>
+    <p>• Yeni haritalar eklendi!<br>
+       • BedWars ve Survival modları 7/24 aktif.<br>
+       • Discord’a katılmayı unutma.</p>
+</section>
+
+<!-- Discord -->
+<section id="discord" class="card">
+    <h2>💬 Discord</h2>
+    <p>discord.gg/sunumdiscord</p>
+</section>
+
+<!-- Footer -->
+<footer>
+    © 2025 VilandCrise | Tüm Hakları Saklıdır
+</footer>
+
+<!-- JavaScript -->
+<script>
+    // Sunucu IP ve elementleri tanımla
+    const serverIP = "play.vilandcrise.com";
+    const serverStatusEl = document.getElementById("server-status");
+    const playerCountEl = document.getElementById("player-count");
+
+    // Minecraft sunucu durumu ve oyuncu sayısı API ile kontrol
+    fetch(`https://api.mcsrvstat.us/2/${serverIP}`)
+        .then(response => response.json())
+        .then(data => {
+            if (data.online) {
+                serverStatusEl.textContent = "✅ Sunucu Açık";
+                if(data.players && data.players.online !== undefined){
+                    playerCountEl.textContent = `Oyuncu Sayısı: ${data.players.online} / ${data.players.max}`;
+                } else {
+                    playerCountEl.textContent = `Oyuncu Sayısı: Bilinmiyor`;
+                }
+            } else {
+                serverStatusEl.textContent = "❌ Sunucu Kapalı";
+                playerCountEl.textContent = "Oyuncu Sayısı: 0";
+            }
+        })
+        .catch(err => {
+            serverStatusEl.textContent = "❌ Sunucu Durumu Bulunamadı";
+            playerCountEl.textContent = "...";
+            console.error(err);
+        });
+</script>
+
+</body>
+</html>
